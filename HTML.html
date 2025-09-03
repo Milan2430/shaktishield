@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="page_title">SHAKTISHIELD - Anonymous Women's Safety Platform</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Custom CSS file -->
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body class="font-sans bg-gray-50">
+<!-- Notification -->
+<div class="notification" id="status-notification">
+<i class="fas"></i>
+<span id="notification-message"></span>
+</div>
+<!-- Navigation -->
+<nav class="bg-purple-800 text-white shadow-lg">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center">
+<div class="flex items-center space-x-2">
+<i class="fas fa-shield-alt text-2xl"></i>
+<span class="text-xl font-bold" data-i18n="brand_name">SHAKTISHIELD</span>
+</div>
+<div class="hidden md:flex space-x-6 items-center">
+<a class="hover:text-purple-200 transition" data-i18n="nav_home" href="#home">Home</a>
+<a class="hover:text-purple-200 transition" data-i18n="nav_about" href="#about">About</a>
+<a class="hover:text-purple-200 transition" data-i18n="nav_report" href="#report">Report</a>
+<a class="hover:text-purple-200 transition" data-i18n="nav_resources" href="#resources">Resources</a>
+<a class="hover:text-purple-200 transition" data-i18n="nav_emergency_contacts" href="#emergency-contacts">Emergency Contacts</a>
+<select class="bg-purple-700 text-white rounded-md px-2 py-1 ml-4 focus:outline-none focus:ring-2 focus:ring-purple-300" id="language-switcher">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+</select>
+</div>
+<button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+<i class="fas fa-bars text-2xl"></i>
+</button>
+</div>
+<div class="hidden md:hidden bg-purple-700 px-4 py-2" id="mobile-menu">
+<a class="block py-2 hover:text-purple-200 transition" data-i18n="nav_home" href="#home">Home</a>
+<a class="block py-2 hover:text-purple-200 transition" data-i18n="nav_about" href="#about">About</a>
+<a class="block py-2 hover:text-purple-200 transition" data-i18n="nav_report" href="#report">Report</a>
+<a class="block py-2 hover:text-purple-200 transition" data-i18n="nav_resources" href="#resources">Resources</a>
+<a class="block py-2 hover:text-purple-200 transition" data-i18n="nav_emergency_contacts" href="#emergency-contacts">Emergency Contacts</a>
+<select class="bg-purple-700 text-white rounded-md px-2 py-1 mt-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-300" id="mobile-language-switcher">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+</select>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="hero-section flex items-center justify-center text-white" id="home">
+<div class="container mx-auto px-4 text-center">
+<h1 class="text-4xl md:text-6xl font-bold mb-6" data-i18n="hero_title">Your Safety Matters</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto" data-i18n="hero_subtitle">Report incidents anonymously and get the help you deserve without fear of exposure</p>
+<div class="flex flex-col md:flex-row justify-center gap-4">
+<a class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg font-semibold transition" data-i18n="btn_report_incident" href="#report">Report Incident</a>
+<a class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold transition" data-i18n="btn_emergency_help" href="#emergency-contacts">Emergency Help</a>
+</div>
+</div>
+</section>
+<!-- Emergency Button -->
+<div class="fixed bottom-8 right-8 z-50">
+<a class="emergency-btn bg-red-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg" href="#emergency-contacts">
+<i class="fas fa-bell text-2xl"></i>
+</a>
+</div>
+<!-- About Section -->
+<section class="py-20 bg-white" id="about">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold text-center mb-12" data-i18n="about_title">About SAFEGUARD</h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-purple-50 p-6 rounded-lg shadow-sm">
+<div class="text-purple-600 text-4xl mb-4">
+<i class="fas fa-user-secret"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3" data-i18n="about_card1_title">Anonymous Reporting</h3>
+<p class="text-gray-700" data-i18n="about_card1_text">Your identity remains completely confidential. No personal information is required to submit a report.</p>
+</div>
+<div class="bg-purple-50 p-6 rounded-lg shadow-sm">
+<div class="text-purple-600 text-4xl mb-4">
+<i class="fas fa-shield-alt"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3" data-i18n="about_card2_title">Immediate Assistance</h3>
+<p class="text-gray-700" data-i18n="about_card2_text">Your report is immediately sent to authorities who can help, with your location automatically shared.</p>
+</div>
+<div class="bg-purple-50 p-6 rounded-lg shadow-sm">
+<div class="text-purple-600 text-4xl mb-4">
+<i class="fas fa-heart"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3" data-i18n="about_card3_title">Support Resources</h3>
+<p class="text-gray-700" data-i18n="about_card3_text">Access to counseling, legal aid, and shelters regardless of whether you file an official report.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-20 bg-gray-100">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold text-center mb-12" data-i18n="how_it_works_title">How It Works</h2>
+<div class="max-w-4xl mx-auto">
+<div class="mb-12">
+<div class="flex items-center mb-4">
+<div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">1</div>
+<h3 class="text-xl font-semibold" data-i18n="how_it_works_step1_title">Report Anonymously</h3>
+</div>
+<p class="ml-14 text-gray-700" data-i18n="how_it_works_step1_text">Fill out our simple form with details of the incident. No personal information is required.</p>
+</div>
+<div class="mb-12">
+<div class="flex items-center mb-4">
+<div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">2</div>
+<h3 class="text-xl font-semibold" data-i18n="how_it_works_step2_title">Location Tracking</h3>
+</div>
+<p class="ml-14 text-gray-700" data-i18n="how_it_works_step2_text">Your approximate location is automatically shared with authorities (you can disable this).</p>
+</div>
+<div class="mb-12">
+<div class="flex items-center mb-4">
+<div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">3</div>
+<h3 class="text-xl font-semibold" data-i18n="how_it_works_step3_title">Immediate Response</h3>
+</div>
+<p class="ml-14 text-gray-700" data-i18n="how_it_works_step3_text">Local authorities receive your report and can respond to help you immediately.</p>
+</div>
+<div class="mb-12">
+<div class="flex items-center mb-4">
+<div class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4">4</div>
+<h3 class="text-xl font-semibold" data-i18n="how_it_works_step4_title">Follow-up Support</h3>
+</div>
+<p class="ml-14 text-gray-700" data-i18n="how_it_works_step4_text">Access to counseling, legal aid, and shelters whether you pursue official action or not.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Report Section -->
+<section class="py-20 bg-white" id="report">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold text-center mb-12" data-i18n="report_title">File an Anonymous Report</h2>
+<div class="max-w-3xl mx-auto bg-purple-50 p-8 rounded-lg shadow-sm">
+<div class="progress-bar mb-8">
+<div class="progress-fill" id="progress-fill" style="width: 25%;"></div>
+</div>
+<div class="mb-6 flex border-b border-gray-200" id="report-tabs">
+<button class="tab-btn py-2 px-4 font-medium text-purple-600 border-b-2 border-purple-600" data-i18n="tab_incident_details" data-tab="incident">Incident Details</button>
+<button class="tab-btn py-2 px-4 font-medium text-gray-500 hover:text-purple-600" data-i18n="tab_location" data-tab="location">Location</button>
+<button class="tab-btn py-2 px-4 font-medium text-gray-500 hover:text-purple-600" data-i18n="tab_additional_info" data-tab="additional">Additional Info</button>
+<button class="tab-btn py-2 px-4 font-medium text-gray-500 hover:text-purple-600" data-i18n="tab_review" data-tab="review">Review</button>
+</div>
+<form id="report-form">
+<div class="tab-content active" id="incident-tab">
+<h3 class="text-xl font-semibold mb-4" data-i18n="incident_tab_title">Tell us what happened</h3>
+<div class="space-y-6">
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="incident_type_label">Type of Incident *</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" id="incident-type" required="">
+<option data-i18n="select_option" value="">Select an option</option>
+<option data-i18n="incident_type_harassment" value="harassment">Verbal Harassment</option>
+<option data-i18n="incident_type_physical" value="physical">Physical Assault</option>
+<option data-i18n="incident_type_sexual" value="sexual">Sexual Assault</option>
+<option data-i18n="incident_type_domestic" value="domestic">Domestic Violence</option>
+<option data-i18n="incident_type_stalking" value="stalking">Stalking</option>
+<option data-i18n="incident_type_other" value="other">Other</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="incident_time_label">When did it happen? *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" id="incident-time" required="" type="datetime-local"/>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="incident_description_label">Description of what happened *</label>
+<textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="incident_description_placeholder" id="incident-description" required="" rows="4"></textarea>
+</div>
+<div class="flex items-center">
+<input class="mr-2" id="know-perpetrator" type="checkbox"/>
+<label data-i18n="know_perpetrator_label" for="know-perpetrator">I know who did this</label>
+</div>
+<div class="hidden space-y-4 mt-4" id="perpetrator-details">
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="perpetrator_name_label">Perpetrator's Name (if known)</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="perpetrator_name_placeholder" id="perpetrator-name" type="text"/>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="perpetrator_relationship_label">Relationship to Perpetrator</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="perpetrator_relationship_placeholder" id="perpetrator-relationship" type="text"/>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="next-btn bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_next" data-next="location" type="button">Next</button>
+</div>
+</div>
+<div class="tab-content" id="location-tab">
+<h3 class="text-xl font-semibold mb-4" data-i18n="location_tab_title">Where did it happen?</h3>
+<div class="space-y-6">
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="use_current_location_label">Use my current location *</label>
+<div class="flex items-center">
+<input checked="" class="mr-2" id="use-current-location" type="checkbox"/>
+<label data-i18n="share_location_label" for="use-current-location">Automatically share my approximate location</label>
+</div>
+<p class="text-sm text-gray-500 mt-2" data-i18n="share_location_info">We'll only share your approximate location (within 500m) to help authorities respond</p>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="location_city_label">City/Town *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" id="location-city" required="" type="text"/>
+</div>
+<div id="manual-location-fields">
+<label class="block text-gray-700 mb-2" data-i18n="location_exact_label">Exact Location</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="location_exact_placeholder" id="location-details" type="text"/>
+</div>
+<div>
+<img alt="Map showing approximate location detection with privacy-protected radius" class="w-full rounded-lg border border-gray-200" data-i18n-alt="map_placeholder_alt" src="https://placehold.co/800x400/D1D5DB/4B5563?text=Map+Placeholder"/>
+</div>
+</div>
+<div class="mt-8 flex justify-between">
+<button class="prev-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_back" data-prev="incident" type="button">Back</button>
+<button class="next-btn bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_next" data-next="additional" type="button">Next</button>
+</div>
+</div>
+<div class="tab-content" id="additional-tab">
+<h3 class="text-xl font-semibold mb-4" data-i18n="additional_tab_title">Additional Information</h3>
+<div class="space-y-6">
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="evidence_label">Do you have any evidence?</label>
+<div class="space-y-2">
+<div class="flex items-center">
+<input class="mr-2" id="evidence-photos" type="checkbox"/>
+<label data-i18n="evidence_photos" for="evidence-photos">Photos</label>
+</div>
+<div class="flex items-center">
+<input class="mr-2" id="evidence-videos" type="checkbox"/>
+<label data-i18n="evidence_videos" for="evidence-videos">Videos</label>
+</div>
+<div class="flex items-center">
+<input class="mr-2" id="evidence-messages" type="checkbox"/>
+<label data-i18n="evidence_messages" for="evidence-messages">Texts/Messages</label>
+</div>
+<div class="flex items-center">
+<input class="mr-2" id="evidence-witnesses" type="checkbox"/>
+<label data-i18n="evidence_witnesses" for="evidence-witnesses">Witnesses</label>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="support_resources_question">Would you like to receive support resources?</label>
+<div class="space-y-2">
+<div class="flex items-center">
+<input checked="" class="mr-2" id="support-counseling" type="checkbox"/>
+<label data-i18n="support_counseling" for="support-counseling">Counseling services</label>
+</div>
+<div class="flex items-center">
+<input checked="" class="mr-2" id="support-legal" type="checkbox"/>
+<label data-i18n="support_legal" for="support-legal">Legal assistance</label>
+</div>
+<div class="flex items-center">
+<input checked="" class="mr-2" id="support-shelter" type="checkbox"/>
+<label data-i18n="support_shelter" for="support-shelter">Shelter information</label>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-gray-700 mb-2" data-i18n="contact_method_question">How would you like authorities to contact you?</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" id="contact-method">
+<option data-i18n="contact_method_anonymous" value="anonymous">Anonymous (no contact)</option>
+<option data-i18n="contact_method_secure_message" value="secure-message">Secure message through this platform</option>
+<option data-i18n="contact_method_alternative_number" value="alternative-number">Alternative phone number (not your personal number)</option>
+</select>
+</div>
+<div class="hidden" id="contact-details">
+<label class="block text-gray-700 mb-2" data-i18n="contact_details_label">Contact Details</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" data-i18n-placeholder="contact_details_placeholder" id="alternative-contact" type="text"/>
+<p class="text-xs text-gray-500 mt-1" data-i18n="contact_details_info">This will only be shared with authorities handling your case</p>
+</div>
+</div>
+<div class="mt-8 flex justify-between">
+<button class="prev-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_back" data-prev="location" type="button">Back</button>
+<button class="next-btn bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_next" data-next="review" type="button">Next</button>
+</div>
+</div>
+<div class="tab-content" id="review-tab">
+<h3 class="text-xl font-semibold mb-4" data-i18n="review_tab_title">Review Your Report</h3>
+<div class="space-y-4 text-gray-700">
+<p><strong data-i18n="review_incident_type_label">Incident Type:</strong> <span id="review-incident-type"></span></p>
+<p><strong data-i18n="review_when_label">When:</strong> <span id="review-incident-time"></span></p>
+<p><strong data-i18n="review_description_label">Description:</strong> <span id="review-incident-description"></span></p>
+<p><strong data-i18n="review_perpetrator_known_label">Perpetrator Known:</strong> <span id="review-know-perpetrator"></span></p>
+<p class="hidden" id="review-perpetrator-name-row"><strong data-i18n="review_perpetrator_name_label">Perpetrator Name:</strong> <span id="review-perpetrator-name"></span></p>
+<p class="hidden" id="review-perpetrator-relationship-row"><strong data-i18n="review_perpetrator_relationship_label">Relationship:</strong> <span id="review-perpetrator-relationship"></span></p>
+<p><strong data-i18n="review_location_shared_label">Location Shared:</strong> <span id="review-use-current-location"></span></p>
+<p><strong data-i18n="review_city_town_label">City/Town:</strong> <span id="review-location-city"></span></p>
+<p class="hidden" id="review-location-details-row"><strong data-i18n="review_exact_location_label">Exact Location:</strong> <span id="review-location-details"></span></p>
+<p><strong data-i18n="review_evidence_label">Evidence:</strong> <span id="review-evidence"></span></p>
+<p><strong data-i18n="review_support_resources_label">Support Resources Requested:</strong> <span id="review-support-resources"></span></p>
+<p><strong data-i18n="review_contact_method_label">Contact Method:</strong> <span id="review-contact-method"></span></p>
+<p class="hidden" id="review-alternative-contact-row"><strong data-i18n="review_contact_details_label">Contact Details:</strong> <span id="review-alternative-contact"></span></p>
+</div>
+<div class="mt-8 flex justify-between">
+<button class="prev-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_back" data-prev="additional" type="button">Back</button>
+<button class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition" data-i18n="btn_submit_report" type="submit">Submit Report</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Resources Section -->
+<section class="py-20 bg-gray-100" id="resources">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold text-center mb-12" data-i18n="resources_title">Resources &amp; Support</h2>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h3 class="text-xl font-semibold mb-3 text-purple-700"><i class="fas fa-phone-alt mr-2"></i><span data-i18n="resources_helplines_title">Helplines &amp; Hotlines</span></h3>
+<ul class="list-disc list-inside text-gray-700 space-y-2">
+<li data-i18n="resources_helplines_women">**National Women's Helpline:** 1091 (India) - 24/7 support for women in distress.</li>
+<li data-i18n="resources_helplines_childline">**Childline India:** 1098 - For children in need of care and protection.</li>
+<li data-i18n="resources_helplines_cyber_crime">**Cyber Crime Helpline (India):** 1930 / 155260 - For reporting cyber crimes against women and children.</li>
+<li data-i18n="resources_helplines_police">**Women's Safety Cell / Police Helpline:** 112 (All India Emergency) - Integrated emergency services.</li>
+</ul>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h3 class="text-xl font-semibold mb-3 text-purple-700"><i class="fas fa-gavel mr-2"></i><span data-i18n="resources_legal_title">Legal Aid &amp; Rights</span></h3>
+<ul class="list-disc list-inside text-gray-700 space-y-2">
+<li data-i18n="resources_legal_nalsa">**National Legal Services Authority (NALSA) (India):** Provides free legal services to the weaker sections of society.</li>
+<li data-i18n="resources_legal_slsa">**State Legal Services Authorities (SLSAs):** Contact your state's legal services authority for local support.</li>
+<li data-i18n="resources_legal_dlsa">**District Legal Services Authorities (DLSAs):** For legal aid at the district level.</li>
+<li data-i18n="resources_legal_advocates">**Women's Rights Advocates:** Connect with NGOs and legal organizations specializing in women's rights in India.</li>
+<li data-i18n="resources_legal_rights_info">**Understanding Your Rights:** Information on laws related to domestic violence, sexual harassment, and assault under Indian Penal Code (IPC) and other relevant acts.</li>
+</ul>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h3 class="text-xl font-semibold mb-3 text-purple-700"><i class="fas fa-comments mr-2"></i><span data-i18n="resources_counseling_title">Counseling &amp; Mental Health</span></h3>
+<ul class="list-disc list-inside text-gray-700 space-y-2">
+<li data-i18n="resources_counseling_govt">**Government Counseling Centers:** Many state governments offer free or subsidized counseling services.</li>
+<li data-i18n="resources_counseling_ngos">**NGOs &amp; Support Groups:** Organizations like Sneha (Chennai) or Sangath (Goa) offer mental health support. Search for local NGOs in your city.</li>
+<li data-i18n="resources_counseling_online">**Online Counseling Platforms (India-based):** Look for platforms that connect you with licensed therapists in India.</li>
+<li data-i18n="resources_counseling_trauma">**Trauma-Informed Care:** Seek out mental health professionals in India specializing in trauma recovery.</li>
+</ul>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h3 class="text-xl font-semibold mb-3 text-purple-700"><i class="fas fa-fist-raised mr-2"></i><span data-i18n="resources_self_defense_title">Self-Defense &amp; Safety Tips</span></h3>
+<ul class="list-disc list-inside text-gray-700 space-y-2">
+<li data-i18n="resources_self_defense_academies">**Local Self-Defense Academies:** Many cities in India offer self-defense classes specifically for women.</li>
+<li data-i18n="resources_self_defense_police">**Police-led Self-Defense Programs:** Some police departments conduct workshops for women's safety.</li>
+<li data-i18n="resources_self_defense_awareness">**Awareness &amp; Prevention:** Stay vigilant, avoid isolated areas, and trust your instincts.</li>
+<li data-i18n="resources_self_defense_apps">**Safety Apps (Indian Context):** Apps like 'Himmat Plus' (Delhi Police), 'Raksha', or 'VithU' can be useful for emergencies.</li>
+<li data-i18n="resources_self_defense_preparedness">**Emergency Preparedness:** Share your live location with trusted contacts, keep emergency numbers on speed dial, and know your nearest safe spots.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Emergency Contacts Section -->
+<section class="py-20 bg-white" id="emergency-contacts">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold text-center mb-12" data-i18n="emergency_contacts_title">Emergency Contacts</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-police-car text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_police_title">Police Emergency</h3>
+<p class="text-gray-700 text-2xl font-bold">100</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_police_info">(All India Emergency Number)</p>
+</div>
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-female text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_women_helpline_title">National Women's Helpline</h3>
+<p class="text-gray-700 text-2xl font-bold">1091</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_women_helpline_info">(For women in distress)</p>
+</div>
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-fire-extinguisher text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_fire_title">Fire Services</h3>
+<p class="text-gray-700 text-2xl font-bold">101</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_fire_info">(For fire emergencies)</p>
+</div>
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-ambulance text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_ambulance_title">Ambulance Services</h3>
+<p class="text-gray-700 text-2xl font-bold">102 / 108</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_ambulance_info">(Medical emergencies)</p>
+</div>
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-child text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_childline_title">Childline India</h3>
+<p class="text-gray-700 text-2xl font-bold">1098</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_childline_info">(For children in need)</p>
+</div>
+<div class="bg-red-50 p-6 rounded-lg shadow-sm text-center">
+<i class="fas fa-hands-helping text-red-600 text-5xl mb-4"></i>
+<h3 class="text-xl font-semibold mb-2" data-i18n="emergency_disaster_title">Disaster Management</h3>
+<p class="text-gray-700 text-2xl font-bold">1070 / 1078</p>
+<p class="text-sm text-gray-600" data-i18n="emergency_disaster_info">(National Disaster Response Force)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8">
+<div class="container mx-auto px-4 text-center">
+<p data-i18n="footer_copyright">© 2025 SHAKTISHIELD. All rights reserved. Your safety is our priority.</p>
+<div class="flex justify-center space-x-4 mt-4">
+<a class="text-gray-400 hover:text-white transition" href="#"><i class="fab fa-facebook-f"></i></a>
+<a class="text-gray-400 hover:text-white transition" href="#"><i class="fab fa-twitter"></i></a>
+<a class="text-gray-400 hover:text-white transition" href="#"><i class="fab fa-instagram"></i></a>
+<a class="text-gray-400 hover:text-white transition" href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+</div>
+</footer>
+<!-- Custom JavaScript file -->
+<script src="script.js"></script>
+<script src="JS.js"></script></body>
+</html>
